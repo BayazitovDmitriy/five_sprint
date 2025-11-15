@@ -1,9 +1,27 @@
 package actioninfo
 
+import (
+	"fmt"
+	"log"
+)
+
 type DataParser interface {
-	// TODO: добавить методы
+	Parse(datastaring string) error
+	ActionInfo() (string, error)
 }
 
 func Info(dataset []string, dp DataParser) {
-	// TODO: реализовать функцию
+	for _, v := range dataset {
+		err := dp.Parse(v)
+		if err != nil {
+			log.Println("ошибка", err)
+			continue
+		}
+		line, err := dp.ActionInfo()
+		if err != nil {
+			log.Println("ошибка", err)
+			continue
+		}
+		fmt.Println(line)
+	}
 }
